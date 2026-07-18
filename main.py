@@ -62,8 +62,8 @@ async def portal(interaction: discord.Interaction, portal: str):
     portal_data = PORTAL.get(portal)
     if portal_data:
         title = portal_data["title"]
-        response_text = "\n".join(str(item) for item in portal_data)
-        await interaction.response.send_message(f"***Portal: ***\n{response_text}", ephemeral=True)
+        response_text = "\n".join(str(item) for item in portal_data["data"])
+        await interaction.response.send_message(f"***Portal: ***\n{title}\n{response_text}", ephemeral=True)
     else:
         await interaction.response.send_message("No portal found.", ephemeral=True)
 

@@ -2,6 +2,7 @@ import discord
 from discord.ext import commands
 from discord import app_commands
 from quest import QUESTS, PREQUEST, get_prequest, get_quest_name
+from portal import PORTAL
 import logging
 from dotenv import load_dotenv
 import os
@@ -42,6 +43,30 @@ async def rep(interaction: discord.Interaction, quest: int):
 async def pre(interaction: discord.Interaction, prequest: int):
     prequest_name = get_prequest(prequest)
     await interaction.response.send_message(f"***Prequest: ***\n{prequest_name}", ephemeral=True)
+
+async def portal_autocomplete(interaction: discord.Interaction, current: str) -> list[app_commands.Choice[str]]:
+    choices = []
+    for key in PORTAL.keys():
+        if current.lower() in key.lower():
+            display_name = key.replace("\n", "|")
+            if len(display_name) > 100:
+                display_name = display_name[:97] + "..."
+            choices.append(app_commands.Choice(name=display_name, value=key))
+    return choices[:25]
+
+
+@bot.tree.command(name="portal", description="Portal")
+@app_commands.describe(portal="Portal Name")
+@app_commands.autocomplete(portal=portal_autocomplete)
+async def portal(interaction: discord.Interaction, portal: str):
+    portal_data = PORTAL.get(portal)
+    if portal_data:
+        response_text = "\n".join(str(item) for item in portal_data)
+        await interaction.response.send_message(f"***Portal: ***\n{response_text}", ephemeral=True)
+    else:
+        await interaction.response.send_message("No portal found.", ephemeral=True)
+
+    
 
 app = Flask(__name__)
 

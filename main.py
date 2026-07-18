@@ -46,14 +46,14 @@ async def pre(interaction: discord.Interaction, prequest: int):
 
 async def portal_autocomplete(interaction: discord.Interaction, current: str) -> list[app_commands.Choice[str]]:
     choices = []
-    for key in PORTAL.keys():
-        if current.lower() in key.lower():
-            display_name = key.replace("\n", " | ")
-            if len(display_name) > 100:
-                display_name = display_name[:97] + "..."
-            choices.append(app_commands.Choice(name=display_name, value=key))
-    return choices[:25]
+    for short_id, info in PORTAL.items():
+        title_text = info["title"].replace("\n", " | ")
 
+        if current.lower() in short_id.lower() or current.lower() in title_text.lower():
+            display_name = title_text if len(title_text) <= 100 else title_text[:97] + "..."
+            choices.append(app_commands.Choice(name=display_name, value=short_id))
+
+    return choices[:25]
 
 @bot.tree.command(name="portal", description="Portal")
 @app_commands.describe(portal="Portal Name")
@@ -61,6 +61,7 @@ async def portal_autocomplete(interaction: discord.Interaction, current: str) ->
 async def portal(interaction: discord.Interaction, portal: str):
     portal_data = PORTAL.get(portal)
     if portal_data:
+        title = portal_data["title"]
         response_text = "\n".join(str(item) for item in portal_data)
         await interaction.response.send_message(f"***Portal: ***\n{response_text}", ephemeral=True)
     else:

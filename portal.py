@@ -9,7 +9,7 @@ PORTAL = {
                  "To The Mysterious Ice realm",
         "data": ["Valtara"]
     },
-    "boreal_fjord": {
+    "boreal": {
         "title": "BOREAL FJORD:\nFirst footstep into the ice Realm\nA Mysterious Man",
         "data": ["Borealfjord"]
     }

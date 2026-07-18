@@ -48,7 +48,7 @@ async def portal_autocomplete(interaction: discord.Interaction, current: str) ->
     choices = []
     for key in PORTAL.keys():
         if current.lower() in key.lower():
-            display_name = key.replace("\n", "|")
+            display_name = key.replace("\n", " | ")
             if len(display_name) > 100:
                 display_name = display_name[:97] + "..."
             choices.append(app_commands.Choice(name=display_name, value=key))

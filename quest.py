@@ -54,8 +54,8 @@ PREQUEST = {
     "No time to lose\nThe Celestial Gardens\nStarting the Fight 1\nStarting the Fight 2\nStarting the Fight 3\nStarting the Fight 4\n"
     "Starting the Fight 5\n***Collecting the Corrupted Souls (Repeatable)***\nCorrupted Abyss 1\nHealing Creatures 1\nHealing Creatures 2"
     "\nHealing Creatures 3\nHealing Creatures 4\n***Healing the Creatures (Repeatable)***": [136,137],
+    "---------------------\nHealing Creatures 1-4\nCorrupted Abyss 1-2\nInvasion from the other side 1-2\nThe Realm of Aniamals 1-3\nNature Infect 1-3\n***Rotten Leaf(Repeatable)***": [139],
     "Healing Creatures 4\nInvasion from the Other Side\nThe Realm of Animals 1\nThe Realm of Animals 2\nThe Realm of Animals 3\n***Bug Infestation (Repeatable)***": [138,139],
-    "Healing Creatures 1-4\nCorrupted Abyss 1-2\nInvasion from the other side 1-2\nThe Realm of Aniamals 1-3\nNature Infect 1-3\n***Rotten Leaf(Repeatable)***": [139],
     "The purge of Liacimor\nThe purge of Liacimor(Repeatable)\nHolding Defenses I\nHolding Defenses II"
     "\n***Holding Defenses strong..(Repeatable)***": [143],
 
